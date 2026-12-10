@@ -30,7 +30,7 @@ export function GitHubStarButton() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Star namestamper on GitHub"
-      className="chrome-light group inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[var(--ink)] transition-transform hover:-translate-y-[1px] active:translate-y-0"
+      className="chrome-light group inline-flex items-center gap-2 px-4 py-2 text-[13px] font-semibold text-[var(--ink)] transition-transform hover:-translate-y-[1px] active:translate-y-0"
     >
       <svg
         width="14"

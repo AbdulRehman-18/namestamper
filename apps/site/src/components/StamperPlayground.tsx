@@ -21,7 +21,6 @@ import {
   type LibraryPreset,
 } from "./LibraryModal";
 import { StampStudioModal } from "./StampStudioModal";
-import { ThemeToggle } from "./ThemeToggle";
 import { GitHubStarButton } from "./GitHubStarButton";
 
 type PkgManager = "npm" | "pnpm" | "yarn" | "bun";
@@ -263,28 +262,28 @@ export function StamperPlayground() {
       }`}
     >
       {/* Top Bar (Trazo chrome-light pills) */}
-      <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-5">
+      <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-6">
         <a
           href="https://abdulrehman-18.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
-          className="chrome-light inline-flex items-center gap-1.5 px-3.5 py-1.5 transition-transform hover:-translate-y-[1px]"
+          className="chrome-light inline-flex items-center gap-2 px-4 py-2 transition-transform hover:-translate-y-[1px]"
         >
-          <span className="text-xs text-[var(--ink-soft)]">by</span>
+          <span className="text-[13px] text-[var(--ink-soft)]">by</span>
           <Stamp
             seed="AR"
             variety="hanko-maze"
             ink="red"
-            size={18}
+            size={21}
             wear={0}
             tilt={0}
           />
-          <span className="text-xs font-semibold tracking-tight text-[var(--ink)]">
+          <span className="text-[13px] font-semibold tracking-tight text-[var(--ink)]">
             Abdul Rehman
           </span>
         </a>
 
-        <nav className="hidden items-center gap-6 text-xs font-medium text-[var(--ink-soft)] sm:flex">
+        <nav className="hidden items-center gap-7 text-[13px] font-medium text-[var(--ink-soft)] sm:flex">
           <button
             type="button"
             onClick={() => setLibraryOpen(true)}
@@ -301,9 +300,8 @@ export function StamperPlayground() {
           </button>
         </nav>
 
-        <div className="flex items-center justify-end gap-2">
+        <div className="flex items-center justify-end">
           <GitHubStarButton />
-          <ThemeToggle />
         </div>
       </header>
 

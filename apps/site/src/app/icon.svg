@@ -1,11 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="64" height="64" role="img" aria-label="NS (hanko-maze, ink)" data-seed="NS" data-shape="hex" data-variety="hanko-maze" data-mascot="coffee" data-finish="ink" data-state="idle">
-    
-    <g transform="rotate(-5 60 60)">
-    <g transform="translate(60 60)">
-      <rect x="-46" y="-46" width="92" height="92" rx="10" fill="#bd3540"/>
-      <g transform="rotate(180)" fill="none" stroke="var(--paper, #fff)" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round">
-        <path d="M-37 25V-37H26V-24H-26V14h-6M37-25V37H-26V24H26V-14h6"/>
-        <path d="M-37 34v3h3m71-71v-3h-3"/>
-      </g>
-      <text y="8" text-anchor="middle" fill="var(--paper, #fff)" font-family="Georgia,serif" font-weight="bold" font-size="23">NS</text>
-    </g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Proper red ink seal: transparent outer, crisp white inner disc for dark/light tab contrast -->
+  <circle cx="32" cy="32" r="28" fill="#FFFFFF" stroke="#E12D39" stroke-width="6" />
+  <circle cx="32" cy="32" r="20" fill="none" stroke="#E12D39" stroke-width="2" stroke-dasharray="4 3" />
+  <!-- Bold central ink stamp emblem -->
+  <path
+    d="M32 16 Q34 30 48 32 Q34 34 32 48 Q30 34 16 32 Q30 30 32 16 Z"
+    fill="#E12D39"
+  />
+</svg>
