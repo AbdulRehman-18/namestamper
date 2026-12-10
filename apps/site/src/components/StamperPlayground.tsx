@@ -22,6 +22,7 @@ import {
 } from "./LibraryModal";
 import { StampStudioModal } from "./StampStudioModal";
 import { ThemeToggle } from "./ThemeToggle";
+import { GitHubStarButton } from "./GitHubStarButton";
 
 type PkgManager = "npm" | "pnpm" | "yarn" | "bun";
 
@@ -263,19 +264,25 @@ export function StamperPlayground() {
     >
       {/* Top Bar (Trazo chrome-light pills) */}
       <header className="relative z-30 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-5">
-        <div className="chrome-light inline-flex items-center gap-2 px-3.5 py-1.5">
+        <a
+          href="https://abdulrehman-18.vercel.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="chrome-light inline-flex items-center gap-1.5 px-3.5 py-1.5 transition-transform hover:-translate-y-[1px]"
+        >
+          <span className="text-xs text-[var(--ink-soft)]">by</span>
           <Stamp
-            seed="NS"
+            seed="AR"
             variety="hanko-maze"
             ink="red"
-            size={20}
+            size={18}
             wear={0}
             tilt={0}
           />
-          <span className="text-xs font-semibold tracking-tight">
-            namestamper
+          <span className="text-xs font-semibold tracking-tight text-[var(--ink)]">
+            Abdul Rehman
           </span>
-        </div>
+        </a>
 
         <nav className="hidden items-center gap-6 text-xs font-medium text-[var(--ink-soft)] sm:flex">
           <button
@@ -294,7 +301,8 @@ export function StamperPlayground() {
           </button>
         </nav>
 
-        <div className="flex justify-end sm:w-[9.5rem]">
+        <div className="flex items-center justify-end gap-2">
+          <GitHubStarButton />
           <ThemeToggle />
         </div>
       </header>
