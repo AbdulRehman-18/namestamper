@@ -1,0 +1,65 @@
+:root,
+[data-theme="light"] {
+  --paper: #ffffff;
+  --paper-2: #f6f6f4;
+  --ink: #141413;
+  --ink-soft: #6e6d68;
+  --stamp: #e12d39;
+  --line: rgb(20 20 19 / 0.09);
+
+  --stamp-black: #1c1c1a;
+  --stamp-indigo: #2563eb;
+  --stamp-jade: #109868;
+  --stamp-gold: #eab308;
+
+  --silver-base: #e2e1dc;
+  --silver-rim: #b0aea6;
+  --silver-ink: #706e67;
+  --silver-hi: #f7f7f5;
+
+  --shadow-ink: #141413;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #121211;
+    --paper-2: #1b1b19;
+    --ink: #f3f2ee;
+    --ink-soft: #96948c;
+    --stamp: #ff4d5e;
+    --line: rgb(243 242 238 / 0.1);
+
+    --stamp-black: #e8e6e0;
+    --stamp-indigo: #60a5fa;
+    --stamp-jade: #34d399;
+    --stamp-gold: #facc15;
+
+    --silver-base: #2f2f2c;
+    --silver-rim: #52514c;
+    --silver-ink: #828078;
+    --silver-hi: #5c5b55;
+
+    --shadow-ink: #000000;
+  }
+}
+
+[data-theme="dark"] {
+  --paper: #121211;
+  --paper-2: #1b1b19;
+  --ink: #f3f2ee;
+  --ink-soft: #96948c;
+  --stamp: #ff4d5e;
+  --line: rgb(243 242 238 / 0.1);
+
+  --stamp-black: #e8e6e0;
+  --stamp-indigo: #60a5fa;
+  --stamp-jade: #34d399;
+  --stamp-gold: #facc15;
+
+  --silver-base: #2f2f2c;
+  --silver-rim: #52514c;
+  --silver-ink: #828078;
+  --silver-hi: #5c5b55;
+
+  --shadow-ink: #000000;
+}
