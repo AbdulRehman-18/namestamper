@@ -70,6 +70,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       className={`${plusJakarta.variable} ${shantellSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
