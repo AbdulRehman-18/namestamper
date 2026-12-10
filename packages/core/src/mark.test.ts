@@ -32,7 +32,7 @@ describe("generateMark determinism", () => {
     }
   });
 
-  it("supports all 6 stamp varieties", () => {
+  it("supports every stamp variety", () => {
     for (const variety of MARK_VARIETIES) {
       const mark = generateMark({ seed: "Mizutama", variety });
       expect(mark.variety).toBe(variety);
@@ -65,6 +65,54 @@ describe("generateMark determinism", () => {
     });
     expect(enamel).toContain("<linearGradient");
     expect(enamel).toContain('data-finish="enamel"');
+  });
+
+  it("honors an explicit ink finish for enamel pin presets", () => {
+    const svg = renderMarkSvg({ seed: "Coffee Club", variety: "enamel-pin", finish: "ink" });
+
+    expect(svg).toContain('data-finish="ink"');
+    expect(svg).toContain("<feDisplacementMap");
+    expect(svg).not.toContain("<linearGradient");
+  });
+
+  it("keeps user lettering intact when escaping SVG text", () => {
+    const svg = renderMarkSvg({
+      seed: "Ampersand",
+      variety: "postal",
+      label: "SALT & PEPPER",
+      subtitle: "< AIR >",
+    });
+
+    expect(svg).toContain("SALT &amp; PEPPER");
+    expect(svg).toContain("&lt; AIR &gt;");
+  });
+
+  it("renders a die-cut enamel rim around the artwork without a stock frame", () => {
+    const options = { seed: "Moon", variety: "die-cut", mascot: "moon" } as const;
+    const mark = generateMark(options);
+
+    expect(mark.finish).toBe("enamel");
+    expect(mark.svg).toContain('in="SourceAlpha" operator="dilate"');
+    expect(mark.svg).not.toContain("<linearGradient");
+    expect(renderMarkSvg({ ...options, finish: "ink" })).not.toContain("<feMorphology");
+  });
+
+  it("embeds the image in portable ink and enamel stamps", () => {
+    const image = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lG8AAAAASUVORK5CYII=";
+    const options = { seed: "Artwork", image, variety: "postal" } as const;
+
+    const mark = generateMark(options);
+    expect(mark.variety).toBe("die-cut");
+    expect(mark.svg).toContain(`<image href="${image}"`);
+    const ink = renderMarkSvg({ ...options, finish: "ink" });
+    expect(ink).toContain('result="impression"');
+    expect(ink).not.toContain("<feMorphology");
+  });
+
+  it("ignores image sources that are not embedded PNG data", () => {
+    const options = { seed: "Artwork", variety: "postal" } as const;
+    const image = 'data:image/svg+xml,<svg onload="evil()"/>';
+    expect(renderMarkSvg({ ...options, image })).toBe(renderMarkSvg(options));
   });
 
   it("renders locked state in silver palette", () => {

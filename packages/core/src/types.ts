@@ -18,6 +18,7 @@ export const MARK_VARIETIES = [
   "hanko-maze",
   "postage",
   "enamel-pin",
+  "die-cut",
 ] as const;
 
 export type MarkVariety = (typeof MARK_VARIETIES)[number];
@@ -67,6 +68,8 @@ export interface MarkOptions {
   state?: MarkState;
   /** Pixel size or preset ("sm" = 40, "md" = 72, "lg" = 112). */
   size?: MarkSize;
+  /** Base64 PNG data URL. Its artwork and alpha replace the preset design. */
+  image?: string;
   /** Optional override for the primary label/title inside the mark. */
   label?: string;
   /** Optional secondary bottom ring text (e.g. "2026", "APPROVED"). */

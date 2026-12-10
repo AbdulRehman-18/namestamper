@@ -21,6 +21,7 @@ import {
   downloadMarkPng,
   type LibraryPreset,
 } from "./LibraryModal";
+import { prepareStampImage } from "./stamp-image";
 
 const INK_SWATCHES: Record<(typeof MARK_INKS)[number], string> = {
   red: "var(--stamp)",
@@ -157,6 +158,8 @@ interface StampStudioModalProps {
   onClose: () => void;
   name: string;
   setName: (v: string) => void;
+  image?: string;
+  setImage: (image?: string) => void;
   subtitle: string;
   setSubtitle: (v: string) => void;
   variety: MarkVarietyInput;
@@ -181,6 +184,8 @@ export function StampStudioModal({
   onClose,
   name,
   setName,
+  image,
+  setImage,
   subtitle,
   setSubtitle,
   variety,
@@ -206,10 +211,50 @@ export function StampStudioModal({
   const [copiedSvg, setCopiedSvg] = React.useState(false);
   const [copiedCode, setCopiedCode] = React.useState(false);
 
+  const [uploadError, setUploadError] = React.useState("");
+  const [uploading, setUploading] = React.useState(false);
+  const uploadVersion = React.useRef(0);
+  const fileInput = React.useRef<HTMLInputElement>(null);
+
+  function resetUpload() {
+    uploadVersion.current++;
+    setUploading(false);
+    setUploadError("");
+  }
+
+  function closeStudio() {
+    resetUpload();
+    onClose();
+  }
+
+  async function uploadImage(event: React.ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+    if (!file) return;
+    const version = ++uploadVersion.current;
+    setUploadError("");
+    setUploading(true);
+    try {
+      const png = await prepareStampImage(file);
+      if (version !== uploadVersion.current) return;
+      setImage(png);
+      setName(file.name.replace(/\.[^.]+$/, "").trim() || "Custom stamp");
+    } catch (error) {
+      if (version === uploadVersion.current) {
+        setUploadError(error instanceof Error && !(error instanceof DOMException)
+          ? error.message
+          : "This image could not be opened.");
+      }
+    } finally {
+      if (version === uploadVersion.current) setUploading(false);
+    }
+  }
+
   const activeMark = React.useMemo(
     () =>
       generateMark({
         seed: name,
+        image,
         subtitle,
         variety,
         mascot,
@@ -223,6 +268,7 @@ export function StampStudioModal({
       }),
     [
       name,
+      image,
       subtitle,
       variety,
       mascot,
@@ -238,16 +284,33 @@ export function StampStudioModal({
 
   if (!open) return null;
 
-  const opts = `seed: "${name || "Mark"}", variety: "${activeMark.variety}", mascot: "${activeMark.mascotId}", finish: "${finish}", ink: "${String(ink)}", size: ${previewSize}, tilt: ${rotateDeg}`;
-
+  const filename = (name.trim().toLowerCase().replace(/[^\p{L}\p{N}_-]+/gu, "-").replace(/^-+|-+$/g, "")) || "mark";
+  const options = {
+    seed: name,
+    subtitle,
+    variety,
+    shape,
+    mascot,
+    finish,
+    ink: String(ink),
+    size: previewSize,
+    tilt: rotateDeg,
+    wear: activeMark.wear,
+    state,
+  };
+  const props = Object.entries(options);
+  const opts = props.map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join(", ");
+  const reactProps = props.map(([key, value]) => `  ${key}={${JSON.stringify(value)}}`).join("\n");
   const snippets: Record<CodeTab, string> = {
-    react: `import { Stamp } from "@namestamper/react";\n\n<Stamp\n  seed="${name || "Mark"}"\n  variety="${activeMark.variety}"\n  mascot="${activeMark.mascotId}"\n  finish="${finish}"\n  ink="${String(ink)}"\n  size={${previewSize}}\n/>`,
+    react: `import { Stamp } from "@namestamper/react";\n\n<Stamp\n${reactProps}\n/>`,
     vue: `<script setup>\nimport { renderMarkSvg } from "@namestamper/core";\nconst svg = renderMarkSvg({ ${opts} });\n</script>\n\n<template><div v-html="svg" /></template>`,
     svelte: `<script>\n  import { renderMarkSvg } from "@namestamper/core";\n  const svg = renderMarkSvg({ ${opts} });\n</script>\n\n{@html svg}`,
     js: `import { renderMarkSvg } from "@namestamper/core";\n\ndocument.querySelector("#stamp").innerHTML =\n  renderMarkSvg({ ${opts} });`,
   };
-
-  const activeCode = snippets[codeTab];
+  const alt = (name || "Custom stamp").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const activeCode = image
+    ? `<img src="/${filename}.svg" alt="${alt}" width="${previewSize}" height="${previewSize}" />`
+    : snippets[codeTab];
 
   async function handleCopySvg() {
     await navigator.clipboard.writeText(activeMark.svg);
@@ -268,7 +331,7 @@ export function StampStudioModal({
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `${(name || "mark").toLowerCase().replace(/\s+/g, "-")}.svg`;
+    a.download = `${filename}.svg`;
     a.click();
     URL.revokeObjectURL(url);
   }
@@ -277,11 +340,12 @@ export function StampStudioModal({
     <div
       role="dialog"
       aria-modal="true"
+      aria-label="Stamp studio"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/25 p-4 backdrop-blur-[2px]"
-      onClick={onClose}
+      onClick={closeStudio}
     >
       <div
-        className="chrome-card w-full max-w-[520px] overflow-hidden rounded-3xl"
+        className="chrome-card max-h-[calc(100dvh-2rem)] w-full max-w-[520px] overflow-y-auto rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -289,7 +353,7 @@ export function StampStudioModal({
           <div className="flex items-center gap-2.5">
             <button
               type="button"
-              onClick={onClose}
+              onClick={closeStudio}
               aria-label="Back"
               className="flex h-7 w-7 items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-2)] hover:text-[var(--ink)]"
             >
@@ -307,7 +371,7 @@ export function StampStudioModal({
 
           <button
             type="button"
-            onClick={onClose}
+            onClick={closeStudio}
             aria-label="Close studio"
             className="flex h-7 w-7 items-center justify-center rounded-full text-sm text-[var(--ink-soft)] transition-colors hover:bg-[var(--paper-2)] hover:text-[var(--ink)]"
           >
@@ -333,6 +397,7 @@ export function StampStudioModal({
 
             <Stamp
               seed={name}
+              image={image}
               subtitle={subtitle}
               variety={variety}
               mascot={mascot}
@@ -344,6 +409,39 @@ export function StampStudioModal({
               state={state}
               size={previewSize}
             />
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/png,image/jpeg,image/webp,image/svg+xml"
+              aria-label="Stamp image file"
+              hidden
+              onChange={uploadImage}
+            />
+            <button
+              type="button"
+              onClick={() => fileInput.current?.click()}
+              disabled={uploading}
+              className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-1 font-medium disabled:opacity-50"
+            >
+              {uploading ? "Preparing image…" : image ? "Replace image" : "Upload image"}
+            </button>
+            {image && (
+              <button
+                type="button"
+                onClick={() => {
+                  resetUpload();
+                  setImage(undefined);
+                }}
+                className="px-1 py-1 text-[var(--ink-soft)] hover:text-[var(--ink)]"
+              >
+                Remove image
+              </button>
+            )}
+            <span className="text-[var(--ink-soft)]">Use a transparent image for a shaped edge.</span>
+            {uploadError && <p role="alert" className="w-full text-[var(--stamp)]">{uploadError}</p>}
           </div>
 
           {/* Controls */}
@@ -411,21 +509,28 @@ export function StampStudioModal({
             {/* Variety / Mascot / Shape */}
             <div className="grid grid-cols-3 gap-2 pt-1">
               <select
-                value={variety}
-                onChange={(e) => setVariety(e.target.value as MarkVarietyInput)}
+                value={image ? "custom-image" : variety}
+                disabled={!!image}
+                onChange={(event) => {
+                  const next = event.target.value as MarkVarietyInput;
+                  setVariety(next);
+                  if (next === "die-cut") setFinish("enamel");
+                }}
                 aria-label="Stamp variety"
                 className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
               >
+                {image && <option value="custom-image">Custom image</option>}
                 <option value="auto">Variety: auto</option>
                 {MARK_VARIETIES.map((v) => (
                   <option key={v} value={v}>
-                    {v}
+                    {v === "die-cut" ? "Die-cut" : v}
                   </option>
                 ))}
               </select>
 
               <select
                 value={mascot}
+                disabled={!!image}
                 onChange={(e) => setMascot(e.target.value as MascotInput)}
                 aria-label="Stamp mascot"
                 className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
@@ -440,6 +545,7 @@ export function StampStudioModal({
 
               <select
                 value={shape}
+                disabled={!!image || variety === "die-cut"}
                 onChange={(e) => setShape(e.target.value as MarkShapeInput)}
                 aria-label="Stamp shape"
                 className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
@@ -458,6 +564,7 @@ export function StampStudioModal({
               <input
                 type="text"
                 value={subtitle}
+                disabled={!!image || variety === "die-cut"}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="Ring subtitle (e.g. APPROVED • 2026)"
                 aria-label="Ring subtitle"
@@ -520,7 +627,7 @@ export function StampStudioModal({
                   onClick={() =>
                     downloadMarkPng(
                       activeMark.svg,
-                      `${(name || "mark").toLowerCase().replace(/\s+/g, "-")}.png`
+                      `${filename}.png`
                     )
                   }
                   className="rounded-lg border border-[var(--line)] bg-[var(--paper)] px-2.5 py-1 text-[11px] font-medium text-[var(--ink)] hover:bg-[var(--paper-2)]"
@@ -530,10 +637,11 @@ export function StampStudioModal({
               </div>
             </div>
 
+            {image && <p className="mt-2 text-[11px] text-[var(--ink-soft)]">Download the SVG and place it in your website’s public folder.</p>}
             <div className="mt-2.5 overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--paper-2)]/60">
               <div className="flex items-center justify-between border-b border-[var(--line)] px-3 py-1.5">
                 <div className="flex items-center gap-1">
-                  {(
+                  {image ? <span className="px-2 text-[11px]">HTML</span> : (
                     [
                       { id: "react", label: "React", Icon: ReactLogo },
                       { id: "vue", label: "Vue", Icon: VueLogo },
@@ -564,7 +672,7 @@ export function StampStudioModal({
                   {copiedCode ? "Copied" : "Copy"}
                 </button>
               </div>
-              <pre className="font-mono-code overflow-x-auto p-3 text-[11px] leading-relaxed text-[var(--ink)]">
+              <pre className="font-mono-code max-h-40 overflow-auto p-3 text-[11px] leading-relaxed text-[var(--ink)]">
                 <code>{activeCode}</code>
               </pre>
             </div>
@@ -580,7 +688,10 @@ export function StampStudioModal({
                 <button
                   key={preset.id}
                   type="button"
-                  onClick={() => onSelectPreset(preset)}
+                  onClick={() => {
+                    resetUpload();
+                    onSelectPreset(preset);
+                  }}
                   title={preset.title}
                   className="rounded-lg p-0.5 transition-transform hover:scale-110"
                 >

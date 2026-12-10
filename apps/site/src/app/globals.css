@@ -83,3 +83,20 @@
     0 0 0 1px var(--line),
     0 8px 24px -8px rgba(20, 20, 19, 0.08);
 }
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+.theme-sun,
+[data-theme="dark"] .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .theme-sun {
+  display: inline;
+}

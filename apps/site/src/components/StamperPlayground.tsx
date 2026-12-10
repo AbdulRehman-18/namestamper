@@ -20,8 +20,8 @@ import {
   type LibraryPreset,
 } from "./LibraryModal";
 import { StampStudioModal } from "./StampStudioModal";
+import { ThemeToggle } from "./ThemeToggle";
 
-type ThemeMode = "system" | "light" | "dark";
 type PkgManager = "npm" | "pnpm" | "yarn" | "bun";
 
 const PKG_COMMANDS: Record<PkgManager, string> = {
@@ -111,6 +111,7 @@ interface PlacedStamp {
   y: number;
   seed: string;
   subtitle: string;
+  image?: string;
   variety: MarkVarietyInput;
   mascot: MascotInput;
   shape: MarkShapeInput;
@@ -141,15 +142,15 @@ function CrayonUnderline({ color }: { color: string }) {
 export function StamperPlayground() {
   const [name, setName] = React.useState("SMILE!");
   const [subtitle, setSubtitle] = React.useState("APPROVED • 2026");
-  const [variety, setVariety] = React.useState<MarkVarietyInput>("enamel-pin");
+  const [variety, setVariety] = React.useState<MarkVarietyInput>("die-cut");
   const [mascot, setMascot] = React.useState<MascotInput>("cat");
   const [shape, setShape] = React.useState<MarkShapeInput>("round");
   const [finish, setFinish] = React.useState<MarkFinish>("enamel");
+  const [stampImage, setStampImage] = React.useState<string>();
   const [ink, setInk] = React.useState<MarkInk>("red");
   const [wear, setWear] = React.useState<MarkWear>(1);
   const [state, setState] = React.useState<MarkState>("earned");
 
-  const [theme, setTheme] = React.useState<ThemeMode>("system");
   const [pkg, setPkg] = React.useState<PkgManager>("npm");
   const [copiedCmd, setCopiedCmd] = React.useState(false);
   const [libraryOpen, setLibraryOpen] = React.useState(false);
@@ -170,16 +171,8 @@ export function StamperPlayground() {
     moved: boolean;
   } | null>(null);
 
-  React.useEffect(() => {
-    const root = document.documentElement;
-    if (theme === "system") {
-      root.removeAttribute("data-theme");
-    } else {
-      root.setAttribute("data-theme", theme);
-    }
-  }, [theme]);
-
   function applyPreset(preset: LibraryPreset, overrideInk?: MarkInk) {
+    setStampImage(undefined);
     setName(preset.seed);
     setSubtitle(preset.subtitle);
     setVariety(preset.variety);
@@ -197,6 +190,7 @@ export function StamperPlayground() {
       MARK_INKS[Math.floor(Math.random() * MARK_INKS.length)]!;
     const randomMascot =
       MASCOT_IDS[Math.floor(Math.random() * MASCOT_IDS.length)]!;
+    setStampImage(undefined);
     setName(randomPreset.seed);
     setSubtitle(randomPreset.subtitle);
     setVariety(randomPreset.variety);
@@ -262,6 +256,7 @@ export function StamperPlayground() {
           y: e.clientY - panY.get(),
           seed: name,
           subtitle,
+          image: stampImage,
           variety,
           mascot,
           shape,
@@ -316,22 +311,8 @@ export function StamperPlayground() {
           </button>
         </nav>
 
-        <div className="chrome-light inline-flex items-center gap-0.5 p-1">
-          {(["light", "dark", "system"] as const).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setTheme(mode)}
-              aria-pressed={theme === mode}
-              className={`rounded-full px-2.5 py-1 text-[11px] font-medium capitalize transition-all ${
-                theme === mode
-                  ? "bg-[var(--ink)] text-[var(--paper)]"
-                  : "text-[var(--ink-soft)] hover:text-[var(--ink)]"
-              }`}
-            >
-              {mode}
-            </button>
-          ))}
+        <div className="flex justify-end sm:w-[9.5rem]">
+          <ThemeToggle />
         </div>
       </header>
 
@@ -449,6 +430,7 @@ export function StamperPlayground() {
           >
             <Stamp
               seed={s.seed}
+              image={s.image}
               subtitle={s.subtitle}
               variety={s.variety}
               mascot={s.mascot}
@@ -484,6 +466,7 @@ export function StamperPlayground() {
             >
               <Stamp
                 seed={name}
+                image={stampImage}
                 subtitle={subtitle}
                 variety={variety}
                 mascot={mascot}
@@ -586,6 +569,8 @@ export function StamperPlayground() {
         onClose={() => setInspectorOpen(false)}
         name={name}
         setName={setName}
+        image={stampImage}
+        setImage={setStampImage}
         subtitle={subtitle}
         setSubtitle={setSubtitle}
         variety={variety}

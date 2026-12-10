@@ -107,6 +107,16 @@ export const LIBRARY_PRESETS: LibraryPreset[] = [
     shape: "shield",
     finish: "enamel",
   },
+  {
+    id: "die-cut-cat",
+    title: "Die-Cut Cat Pin",
+    subtitle: "",
+    seed: "Lucky Cat",
+    variety: "die-cut",
+    mascot: "cat",
+    shape: "round",
+    finish: "enamel",
+  },
 ];
 
 interface LibraryModalProps {
@@ -139,6 +149,9 @@ export function LibraryModal({
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Stamp library"
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 p-4 pt-20 backdrop-blur-[2px]"
       onClick={() => onOpenChange(false)}
     >
@@ -198,7 +211,7 @@ export function LibraryModal({
                         {preset.title}
                       </p>
                       <p className="text-[10px] text-[var(--ink-soft)]">
-                        {preset.variety} · {preset.shape}
+                        {preset.variety === "die-cut" ? "die-cut" : `${preset.variety} · ${preset.shape}`}
                       </p>
                     </div>
                   </Command.Item>

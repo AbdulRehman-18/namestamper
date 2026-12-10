@@ -5,6 +5,7 @@ import {
   Shantell_Sans,
 } from "next/font/google";
 import "./globals.css";
+import { initializeTheme } from "./theme";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -41,6 +42,9 @@ export default function RootLayout({
       className={`${plusJakarta.variable} ${shantellSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
+      </head>
       <body className="paper-desk min-h-screen">{children}</body>
     </html>
   );

@@ -13,65 +13,45 @@ export interface ShapeGeometry {
 
 export const SHAPE_GEOMETRIES: Record<MarkShape, ShapeGeometry> = {
   rect: {
-    outerPath: "M 14 14 H 106 V 106 H 14 Z",
-    innerPath: "M 21 21 H 99 V 99 H 21 Z",
-    highlightPath: "M 20 20 H 98 L 90 30 H 28 V 84 L 20 92 Z",
+    outerPath: "M25 13H95Q107 13 107 25V95Q107 107 95 107H25Q13 107 13 95V25Q13 13 25 13Z",
+    innerPath: "M25 19H95Q101 19 101 25V95Q101 101 95 101H25Q19 101 19 95V25Q19 19 25 19Z",
+    highlightPath: "M19 38V26Q19 19 26 19H52",
     centerY: 60,
   },
   round: {
-    outerPath:
-      "M 60 8 A 52 52 0 1 1 59.99 8 Z",
-    innerPath:
-      "M 60 16 A 44 44 0 1 1 59.99 16 Z",
-    highlightPath:
-      "M 26 42 A 40 40 0 0 1 92 34 A 44 44 0 0 0 28 50 Z",
+    outerPath: "M60 9a51 51 0 1 1 0 102 51 51 0 1 1 0-102Z",
+    innerPath: "M60 15a45 45 0 1 1 0 90 45 45 0 1 1 0-90Z",
+    highlightPath: "M22 43A42 42 0 0 1 57 18",
     centerY: 60,
   },
   hanko: {
-    // Traditional vertical-pill / rounded-corner seal
-    outerPath:
-      "M 32 10 H 88 A 14 14 0 0 1 102 24 V 96 A 14 14 0 0 1 88 110 H 32 A 14 14 0 0 1 18 96 V 24 A 14 14 0 0 1 32 10 Z",
-    innerPath:
-      "M 35 17 H 85 A 9 9 0 0 1 94 26 V 94 A 9 9 0 0 1 85 103 H 35 A 9 9 0 0 1 26 94 V 26 A 9 9 0 0 1 35 17 Z",
-    highlightPath:
-      "M 27 32 A 10 10 0 0 1 37 20 H 82 L 74 28 H 35 V 78 L 27 86 Z",
+    outerPath: "M36 9H84Q100 9 100 25V95Q100 111 84 111H36Q20 111 20 95V25Q20 9 36 9Z",
+    innerPath: "M36 15H84Q94 15 94 25V95Q94 105 84 105H36Q26 105 26 95V25Q26 15 36 15Z",
+    highlightPath: "M26 39V25Q26 15 36 15H56",
     centerY: 60,
   },
   hex: {
-    outerPath:
-      "M 60 8 L 105 34 V 86 L 60 112 L 15 86 V 34 Z",
-    innerPath:
-      "M 60 16 L 98 38 V 82 L 60 104 L 22 82 V 38 Z",
-    highlightPath:
-      "M 24 40 L 60 19 L 94 38 L 84 44 L 60 30 L 30 47 Z",
+    outerPath: "M54 11Q60 8 66 11L100 31Q106 34 106 41V79Q106 86 100 89L66 109Q60 112 54 109L20 89Q14 86 14 79V41Q14 34 20 31Z",
+    innerPath: "M57 17Q60 15 63 17L98 37Q100 38 100 41V79Q100 82 98 83L63 103Q60 105 57 103L22 83Q20 82 20 79V41Q20 38 22 37Z",
+    highlightPath: "M21 49V41Q21 39 23 38L55 19",
     centerY: 60,
   },
   arch: {
-    outerPath:
-      "M 16 56 A 44 44 0 0 1 104 56 V 100 A 8 8 0 0 1 96 108 H 24 A 8 8 0 0 1 16 100 Z",
-    innerPath:
-      "M 23 57 A 37 37 0 0 1 97 57 V 97 A 4 4 0 0 1 93 101 H 27 A 4 4 0 0 1 23 97 Z",
-    highlightPath:
-      "M 24 54 A 37 37 0 0 1 88 30 L 79 38 A 30 30 0 0 0 30 58 Z",
-    centerY: 64,
+    outerPath: "M15 55a45 45 0 1 1 90 0v43q0 10-10 10H25q-10 0-10-10Z",
+    innerPath: "M21 55a39 39 0 1 1 78 0v43q0 4-4 4H25q-4 0-4-4Z",
+    highlightPath: "M22 52A38 38 0 0 1 53 18",
+    centerY: 63,
   },
   shield: {
-    outerPath:
-      "M 18 16 H 102 V 60 C 102 86 60 108 60 108 C 60 108 18 86 18 60 Z",
-    innerPath:
-      "M 25 23 H 95 V 58 C 95 79 60 99 60 99 C 60 99 25 79 25 58 Z",
-    highlightPath:
-      "M 25 23 H 93 L 85 32 H 33 V 66 L 25 74 Z",
+    outerPath: "M17 19Q40 19 60 10Q80 19 103 19V57Q103 89 60 110Q17 89 17 57Z",
+    innerPath: "M23 25Q42 24 60 17Q78 24 97 25V57Q97 85 60 103Q23 85 23 57Z",
+    highlightPath: "M24 50V26Q42 25 59 18",
     centerY: 56,
   },
   clover: {
-    // 4-lobe scalloped clover badge
-    outerPath:
-      "M 60 10 C 76 10 82 22 80 32 C 90 28 106 34 108 50 C 110 66 96 74 86 72 C 92 84 86 102 70 106 C 58 109 50 98 48 88 C 38 96 22 92 16 78 C 10 64 20 52 30 50 C 20 42 22 24 36 16 C 46 11 54 12 60 10 Z",
-    innerPath:
-      "M 60 19 C 71 19 76 28 74 36 C 83 34 96 39 98 51 C 99 63 89 69 80 68 C 85 78 80 92 68 95 C 58 98 52 89 50 81 C 41 87 29 84 24 73 C 19 62 27 53 36 51 C 28 45 29 31 40 24 C 48 20 55 20 60 19 Z",
-    highlightPath:
-      "M 34 32 A 22 22 0 0 1 68 24 L 63 32 A 16 16 0 0 0 38 40 Z",
-    centerY: 58,
+    outerPath: "M60 18C78 3 101 16 102 35Q103 47 93 60Q103 73 102 85C101 104 78 117 60 102C42 117 19 104 18 85Q17 73 27 60Q17 47 18 35C19 16 42 3 60 18Z",
+    innerPath: "M60 26C77 10 95 21 96 36Q97 47 85 60Q97 73 96 84C95 99 77 110 60 94C43 110 25 99 24 84Q23 73 35 60Q23 47 24 36C25 21 43 10 60 26Z",
+    highlightPath: "M25 38Q26 24 39 21Q46 19 53 23",
+    centerY: 60,
   },
 };
