@@ -15,6 +15,7 @@ import {
   type MascotInput,
 } from "@namestamper/react";
 import {
+  CARVED_PRESETS,
   LIBRARY_PRESETS,
   LibraryModal,
   type LibraryPreset,
@@ -51,16 +52,16 @@ interface DeskItem {
 const DESK_ITEMS: DeskItem[] = [
   {
     id: "desk-smile",
-    preset: LIBRARY_PRESETS[1]!,
-    ink: "indigo",
+    preset: CARVED_PRESETS[0]!,
+    ink: "jade",
     positionClass: "left-[8%] top-[13%]",
     note: "Click a stamp to customize",
     noteClass: "-left-2 -top-7 -rotate-6",
   },
   {
     id: "desk-bend",
-    preset: LIBRARY_PRESETS[3]!,
-    ink: "black",
+    preset: CARVED_PRESETS[5]!,
+    ink: "indigo",
     positionClass: "left-[5%] top-[46%]",
   },
   {
@@ -73,7 +74,7 @@ const DESK_ITEMS: DeskItem[] = [
   },
   {
     id: "desk-postal",
-    preset: LIBRARY_PRESETS[0]!,
+    preset: CARVED_PRESETS[1]!,
     ink: "red",
     positionClass: "right-[8%] top-[13%]",
   },
@@ -93,7 +94,7 @@ const DESK_ITEMS: DeskItem[] = [
   },
   {
     id: "desk-postage",
-    preset: LIBRARY_PRESETS[4]!,
+    preset: CARVED_PRESETS[4]!,
     ink: "gold",
     positionClass: "left-[24%] top-[11%]",
   },
@@ -119,24 +120,6 @@ interface PlacedStamp {
   ink: MarkInk;
   wear: MarkWear;
   tilt: number;
-}
-
-function CrayonUnderline({ color }: { color: string }) {
-  return (
-    <svg
-      viewBox="0 0 100 8"
-      fill="none"
-      aria-hidden="true"
-      className="mt-0.5 h-[6px] w-[72px] opacity-80"
-    >
-      <path
-        d="M3 5.2C26 1.8 66 1.5 97 4.4"
-        stroke={color}
-        strokeWidth="2.4"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
 }
 
 export function StamperPlayground() {
@@ -179,13 +162,13 @@ export function StamperPlayground() {
     setMascot(preset.mascot);
     setShape(preset.shape);
     setFinish(preset.finish);
-    if (overrideInk) setInk(overrideInk);
+    setInk(overrideInk ?? preset.defaultInk);
     setInspectorOpen(true);
   }
 
   function handleRandomize() {
-    const randomPreset =
-      LIBRARY_PRESETS[Math.floor(Math.random() * LIBRARY_PRESETS.length)]!;
+    const presets = [...LIBRARY_PRESETS, ...CARVED_PRESETS];
+    const randomPreset = presets[Math.floor(Math.random() * presets.length)]!;
     const randomInk =
       MARK_INKS[Math.floor(Math.random() * MARK_INKS.length)]!;
     const randomMascot =
@@ -194,7 +177,7 @@ export function StamperPlayground() {
     setName(randomPreset.seed);
     setSubtitle(randomPreset.subtitle);
     setVariety(randomPreset.variety);
-    setMascot(randomMascot);
+    setMascot(randomPreset.variety === "carved" ? randomPreset.mascot : randomMascot);
     setShape(randomPreset.shape);
     setFinish(randomPreset.finish);
     setInk(randomInk);
@@ -316,7 +299,7 @@ export function StamperPlayground() {
         </div>
       </header>
 
-      {/* Pannable Paper World Layer (Desk Stamps, Testimonials, & User-Stamped Marks) */}
+      {/* Pannable Paper World Layer (Desk Stamps & User-Stamped Marks) */}
       <motion.div
         style={{ x: springPanX, y: springPanY }}
         className="pointer-events-none fixed inset-0 z-10"
@@ -362,57 +345,6 @@ export function StamperPlayground() {
               </div>
             </motion.div>
           ))}
-
-          {/* Trazo-style Borderless Testimonials with CrayonUnderline */}
-          <motion.div
-            data-desk-item
-            drag
-            dragMomentum={false}
-            style={{ rotate: -4 }}
-            className="pointer-events-auto absolute left-[16%] top-[27%] flex max-w-[225px] cursor-grab items-center gap-2.5 px-2 py-1.5"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--stamp)] text-xs font-bold text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
-            >
-              T
-            </span>
-            <div>
-              <p className="font-hand text-xs font-medium leading-snug text-[var(--ink)]">
-                &ldquo;Cool project. Instant bookmark :)&rdquo;
-              </p>
-              <CrayonUnderline color="var(--stamp)" />
-              <p className="mt-0.5 text-[10px] text-[var(--ink-soft)]">
-                @tilljanek
-              </p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            data-desk-item
-            drag
-            dragMomentum={false}
-            style={{ rotate: 3 }}
-            className="pointer-events-auto absolute right-[15%] top-[26%] flex max-w-[225px] cursor-grab flex-row-reverse items-center gap-2.5 px-2 py-1.5 text-right"
-          >
-            <span
-              aria-hidden="true"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--stamp-indigo)] text-xs font-bold text-white shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
-            >
-              D
-            </span>
-            <div>
-              <p className="font-hand text-xs font-medium leading-snug text-[var(--ink)]">
-                &ldquo;Enamel pins &amp; ink seals feel alive!&rdquo;
-              </p>
-              <div className="flex justify-end">
-                <CrayonUnderline color="var(--stamp-indigo)" />
-              </div>
-              <p className="mt-0.5 text-[10px] text-[var(--ink-soft)]">
-                @dingyi
-              </p>
-            </div>
-          </motion.div>
         </div>
 
         {/* User-stamped marks placed by clicking the paper */}
@@ -451,8 +383,8 @@ export function StamperPlayground() {
           Click anywhere on paper to stamp · Drag to pan
         </p>
 
-        <h1 className="font-hand text-4xl font-bold leading-[1.1] tracking-tight sm:text-[3.25rem]">
-          Hand-crafted stamps
+        <h1 className="font-hand text-4xl font-bold leading-[1.12] tracking-tight sm:text-[3.1rem]">
+          <span className="sm:whitespace-nowrap">Hand-crafted stamps.</span>
           <br />
           <span className="inline-flex flex-wrap items-center justify-center gap-2.5">
             <span>One</span>
@@ -484,7 +416,7 @@ export function StamperPlayground() {
 
         <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--ink-soft)]">
           Postal seals, labyrinth hankos, mascot stamps, and hard-enamel pins.
-          Recolor live, export SVG/PNG, or install from npm.
+          Recolor live, export SVG or PNG, or install from npm.
         </p>
 
         {/* Trazo-style Install Command Card */}
@@ -673,7 +605,6 @@ export function StamperPlayground() {
       <LibraryModal
         open={libraryOpen}
         onOpenChange={setLibraryOpen}
-        activeInk={ink}
         onSelectPreset={(preset) => applyPreset(preset)}
       />
     </div>

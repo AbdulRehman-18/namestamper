@@ -5,6 +5,7 @@ import {
   Shantell_Sans,
 } from "next/font/google";
 import "./globals.css";
+import { siteDescription, siteName, siteTitle, siteUrl } from "./site-info";
 import { initializeTheme } from "./theme";
 
 const plusJakarta = Plus_Jakarta_Sans({
@@ -26,9 +27,39 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NameStamper — Tactile Ink Stamps & Enamel Pins",
-  description:
-    "Postal seals, labyrinth hankos, mascot stamps, and hard-enamel pins for the web.",
+  metadataBase: new URL(siteUrl),
+  title: siteTitle,
+  description: siteDescription,
+  applicationName: siteName,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "/",
+    siteName,
+    title: siteTitle,
+    description: siteDescription,
+    images: [{
+      url: "/share-card.png",
+      width: 1200,
+      height: 630,
+      alt: "NameStamper with illustrated ink stamps and enamel pins",
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    images: ["/share-card.png"],
+  },
+};
+
+const websiteData = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: siteName,
+  url: siteUrl,
+  description: siteDescription,
 };
 
 export default function RootLayout({
@@ -45,7 +76,13 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: initializeTheme }} />
       </head>
-      <body className="paper-desk min-h-screen">{children}</body>
+      <body className="paper-desk min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteData).replace(/</g, "\\u003c") }}
+        />
+        {children}
+      </body>
     </html>
   );
 }

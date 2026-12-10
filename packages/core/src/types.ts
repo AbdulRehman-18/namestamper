@@ -19,6 +19,7 @@ export const MARK_VARIETIES = [
   "postage",
   "enamel-pin",
   "die-cut",
+  "carved",
 ] as const;
 
 export type MarkVariety = (typeof MARK_VARIETIES)[number];

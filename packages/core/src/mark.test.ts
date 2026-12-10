@@ -87,6 +87,17 @@ describe("generateMark determinism", () => {
     expect(svg).toContain("&lt; AIR &gt;");
   });
 
+  it("renders editable rubber-stamp lettering as vector paths", () => {
+    const options = { seed: "Frog", variety: "carved", mascot: "smile", shape: "round", wear: 0 } as const;
+    const mark = generateMark({ ...options, label: "A" });
+
+    expect(mark.finish).toBe("ink");
+    expect(mark.svg).toContain('translate(60.00');
+    expect(mark.svg).toContain('d="M0 10 3.4.4 7 10M1.5 6.4h4"');
+    expect(mark.svg).not.toContain("<text");
+    expect(renderMarkSvg({ ...options, label: "B" })).not.toBe(mark.svg);
+  });
+
   it("renders a die-cut enamel rim around the artwork without a stock frame", () => {
     const options = { seed: "Moon", variety: "die-cut", mascot: "moon" } as const;
     const mark = generateMark(options);

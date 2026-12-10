@@ -6,6 +6,7 @@ import {
   renderPostal,
   renderRing,
 } from "./artwork.js";
+import { renderCarvedStamp } from "./carved.js";
 import { renderDieCut, renderImageArtwork } from "./die-cut.js";
 import { MASCOTS, extractMonogram, renderHankoMaze } from "./emblems.js";
 import { createPrng, hashSeed, intRange, pick, range } from "./prng.js";
@@ -77,7 +78,7 @@ const LOCKED_COLORS: ResolvedColors = {
   textOnFace: "var(--silver-ink, #6E6A62)",
 };
 
-const AUTO_VARIETIES = MARK_VARIETIES.filter((variety) => variety !== "die-cut");
+const AUTO_VARIETIES = MARK_VARIETIES.filter((variety) => variety !== "die-cut" && variety !== "carved");
 
 const SIZE_MAP: Record<"sm" | "md" | "lg", number> = {
   sm: 40,
@@ -223,6 +224,9 @@ export function generateMark(options: MarkOptions): GeneratedMark {
     design = renderEnamel({ ...artwork, shape, colors, locked: state === "locked" });
   } else {
     switch (variety) {
+      case "carved":
+        design = renderCarvedStamp(shape, mascotDef.id, artwork.color, title, hash);
+        break;
       case "hanko-maze":
         design = renderHankoMaze(60, 60, artwork.color, rng, escapeXml(monogram));
         break;

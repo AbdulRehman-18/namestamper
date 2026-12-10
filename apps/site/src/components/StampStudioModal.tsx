@@ -17,6 +17,8 @@ import {
   type MascotInput,
 } from "@namestamper/react";
 import {
+  CARVED_MASCOT_NAMES,
+  CARVED_PRESETS,
   LIBRARY_PRESETS,
   downloadMarkPng,
   type LibraryPreset,
@@ -515,6 +517,7 @@ export function StampStudioModal({
                   const next = event.target.value as MarkVarietyInput;
                   setVariety(next);
                   if (next === "die-cut") setFinish("enamel");
+                  if (next === "carved") setFinish("ink");
                 }}
                 aria-label="Stamp variety"
                 className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
@@ -523,7 +526,7 @@ export function StampStudioModal({
                 <option value="auto">Variety: auto</option>
                 {MARK_VARIETIES.map((v) => (
                   <option key={v} value={v}>
-                    {v === "die-cut" ? "Die-cut" : v}
+                    {v === "carved" ? "Illustrated rubber" : v === "die-cut" ? "Die-cut" : v}
                   </option>
                 ))}
               </select>
@@ -538,7 +541,7 @@ export function StampStudioModal({
                 <option value="auto">Mascot: auto</option>
                 {MASCOT_IDS.map((m) => (
                   <option key={m} value={m}>
-                    {m}
+                    {variety === "carved" ? CARVED_MASCOT_NAMES[m] : m}
                   </option>
                 ))}
               </select>
@@ -564,7 +567,7 @@ export function StampStudioModal({
               <input
                 type="text"
                 value={subtitle}
-                disabled={!!image || variety === "die-cut"}
+                disabled={!!image || variety === "die-cut" || variety === "carved"}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="Ring subtitle (e.g. APPROVED • 2026)"
                 aria-label="Ring subtitle"
@@ -684,7 +687,7 @@ export function StampStudioModal({
               Related
             </span>
             <div className="flex items-center gap-1.5">
-              {LIBRARY_PRESETS.slice(0, 6).map((preset) => (
+              {(variety === "carved" ? CARVED_PRESETS : LIBRARY_PRESETS).slice(0, 6).map((preset) => (
                 <button
                   key={preset.id}
                   type="button"
