@@ -138,6 +138,32 @@ const SCENES: Record<MascotId, string> = {
     <path d="M-27 14c-12-13-4-31 11-33C-1-21 8-7 4 4c-3 8-13 10-19 4-8-7 1-17 7-13 3 2 3 6 0 8"/>
     <path d="M-27 14q-1 8 6 9l47 1q11 0 10-9 0-6-6-9-5-2-9 2l-6 9-17-1m24-8-1-10m9 8 3-10m-14 2h4m8-1 4 1"/>
     <path d="M26 14q2 4 6 1m-60 15 6-2m8 2 6-1m13 2 7-1" stroke-width="2.6"/>`,
+  bear: `
+    <path d="M-19-10a8 8 0 1 1 11-9q8-2 16 0a8 8 0 1 1 11 9c6 8 4 21-6 26q-13 5-26 0c-10-5-12-18-6-26Z"/>
+    <path d="M-9 5q9-6 18 0c3 6-2 11-9 11S-12 11-9 5Zm6-1 6 0-3 3Z"/>
+    <path d="M-10-4v2m20-2v2m-12 8q2 3 4 0" stroke-width="2.8"/>`,
+  ghost: `
+    <path d="M-20 20V-2a20 20 0 0 1 40 0v22l-7-5-6 5-7-5-7 5-6-5Z"/>
+    <path d="M-8-3v3m16-3v3m-11 6q3 4 6 0" stroke-width="2.9"/>
+    <path d="M-27-12l-5-3m54 3 5-3m-4-11 4-4" stroke-width="2.4"/>`,
+  rocket: `
+    <path d="M0-24c10 10 13 24 10 37H-10C-13 0-10-14 0-24Z"/>
+    <path d="M-10 4-20 15h11m19-11 10 11H9M-5 15q5 12 10 0"/>
+    <circle cx="0" cy="-3" r="5"/>
+    <path d="M-24-14l-4 4m52-4 4 4" stroke-width="2.4"/>`,
+  camera: `
+    <path d="M-10-14-6-20H6l4 6m-32 0h44q5 0 5 5v24q0 5-5 5h-44q-5 0-5-5V-9q0-5 5-5Z"/>
+    <circle cx="0" cy="3" r="10"/>
+    <circle cx="0" cy="3" r="4.5" stroke-width="2.4"/>
+    <path d="M15-6h4m-42-13-4-4" stroke-width="2.5"/>`,
+  trophy: `
+    <path d="M-16-18h32l-4 21c-2 8-22 8-24 0Z"/>
+    <path d="M-16-14c-10 0-11 13-2 15m34-15c10 0 11 13 2 15M0 10v11m-11 1h22"/>
+    <path d="M0-10l2 5h5l-4 3 1 5-4-3-4 3 1-5-4-3h5Z" stroke-width="2.3"/>`,
+  shiba: `
+    <path d="M-22 4c-3-10 1-20 5-25l8 9q9-2 18 0l8-9c4 5 8 15 5 25 0 12-9 18-22 18S-22 16-22 4Z"/>
+    <path d="M-17 6q8-7 17 0 9-7 17 0"/>
+    <path d="M-9-3v2m18-2v2m-12 5 6 0-3 3Zm-5 5q2 3 4 0m4 0q2 3 4 0" stroke-width="2.6"/>`,
 };
 
 export function renderCarvedStamp(shape: MarkShape, mascot: MascotId, color: string, title: string, hash: number): string {

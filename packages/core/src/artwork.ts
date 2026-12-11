@@ -148,7 +148,7 @@ type EnamelArtwork = Pick<InkArtwork, "geometry" | "mascot" | "title" | "small" 
 
 export function renderEnamel({ geometry, mascot, title, small, id, shape, colors, locked }: EnamelArtwork): string {
   const metal = locked ? ENAMEL_METAL.silver : ENAMEL_METAL.brass;
-  const face = locked ? "#737674" : colors.face;
+  const face = locked ? "#8f9290" : colors.face;
   const { outerPath, innerPath, highlightPath, centerY } = geometry;
   const iconY = centerY - (small ? 1 : 10);
   const labelY = centerY + (shape === "shield" ? 27 : 30);
@@ -157,28 +157,37 @@ export function renderEnamel({ geometry, mascot, title, small, id, shape, colors
     ? `M40 31l2 3-2 3-2-3Zm40 0 2 3-2 3-2-3Z`
     : "M31 51l3 4-3 4-3-4Zm58 0 3 4-3 4-3-4Z";
 
+  const mascotStroke = locked ? metal.divider : "#241d19";
+  const mascotFill = locked ? metal.fill : "#fffdf7";
+  const mascotAccent = locked ? metal.accent : colors.accentFill;
+
   return `
     <defs>
       <linearGradient id="metal-${id}" x1="12" y1="6" x2="98" y2="110" gradientUnits="userSpaceOnUse">
         <stop stop-color="${metal.mid}"/>
-        <stop offset=".19" stop-color="${metal.light}"/>
-        <stop offset=".48" stop-color="${metal.mid}"/>
-        <stop offset=".61" stop-color="${metal.light}"/>
+        <stop offset=".22" stop-color="${metal.light}"/>
+        <stop offset=".5" stop-color="${metal.mid}"/>
+        <stop offset=".68" stop-color="${metal.light}"/>
         <stop offset="1" stop-color="${metal.dark}"/>
       </linearGradient>
-      <linearGradient id="glaze-${id}" x2="0%" y2="100%">
-        <stop stop-color="#251913" stop-opacity=".22"/>
-        <stop offset=".52" stop-color="#251913" stop-opacity=".44"/>
-        <stop offset="1" stop-color="#21140e" stop-opacity=".72"/>
+      <linearGradient id="glaze-${id}" x1="0%" y1="0%" x2="85%" y2="100%">
+        <stop stop-color="#ffffff" stop-opacity=".28"/>
+        <stop offset=".45" stop-color="#ffffff" stop-opacity=".04"/>
+        <stop offset="1" stop-color="#000000" stop-opacity=".14"/>
       </linearGradient>
     </defs>
+    <!-- 3D extruded pin base -->
     <path d="${outerPath}" transform="translate(0 3.2)" fill="${metal.side}" stroke="${metal.edge}" stroke-width="1.7"/>
-    <path d="${outerPath}" fill="url(#metal-${id})" stroke="${metal.edge}" stroke-width="1.3"/>
-    <path d="${innerPath}" fill="${face}" stroke="${metal.edge}" stroke-width="1.65"/>
+    <!-- Metallic rim -->
+    <path d="${outerPath}" fill="url(#metal-${id})" stroke="${metal.edge}" stroke-width="1.35"/>
+    <!-- Vibrant hard-enamel well -->
+    <path d="${innerPath}" fill="${face}" stroke="${metal.edge}" stroke-width="1.6"/>
+    <!-- Subtle top-left enamel glass sheen -->
     <path d="${innerPath}" fill="url(#glaze-${id})"/>
-    <path d="${highlightPath}" fill="none" stroke="${metal.light}" stroke-opacity=".78" stroke-width="1.1" stroke-linecap="round"/>
-    ${small ? "" : `<path d="${ornament}" fill="${metal.line}" opacity=".9"/>`}
-    ${mascot.render(60, iconY, metal.divider, metal.fill, metal.accent, small ? 1.26 : 1.13)}
-    ${small ? "" : `<path d="M49 ${labelY - 13}h22" stroke="${metal.line}" stroke-width="1.05" opacity=".82"/>
-      ${nameLine(title, labelY, metal.fill, { size: 10, width: labelWidth, serif: true, spacing: .42 })}`}`;
+    <!-- Inner specular rim highlight -->
+    <path d="${highlightPath}" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2" stroke-linecap="round"/>
+    ${small ? "" : `<path d="${ornament}" fill="${metal.light}" opacity=".95"/>`}
+    ${mascot.render(60, iconY, mascotStroke, mascotFill, mascotAccent, small ? 1.26 : 1.13)}
+    ${small ? "" : `<path d="M49 ${labelY - 13}h22" stroke="${metal.light}" stroke-width="1.15" opacity=".85"/>
+      ${nameLine(title, labelY, "#fffdf7", { size: 10, width: labelWidth, serif: true, spacing: .45 })}`}`;
 }

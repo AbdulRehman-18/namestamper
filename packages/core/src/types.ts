@@ -34,6 +34,12 @@ export const MASCOT_IDS = [
   "smile",
   "moon",
   "spark",
+  "bear",
+  "ghost",
+  "rocket",
+  "camera",
+  "trophy",
+  "shiba",
 ] as const;
 
 export type MascotId = (typeof MASCOT_IDS)[number];

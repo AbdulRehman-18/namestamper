@@ -22,6 +22,7 @@ export interface LibraryPreset {
   shape: MarkShape;
   finish: MarkFinish;
   defaultInk: MarkInk;
+  isNew?: boolean;
 }
 
 const EXTRA_CARVED_PRESETS: LibraryPreset[] = [
@@ -102,6 +103,12 @@ export const CARVED_MASCOT_NAMES: Record<MascotId, string> = {
   smile: "Frog",
   moon: "Sleepy moon",
   spark: "Snail",
+  bear: "Cozy bear",
+  ghost: "Happy ghost",
+  rocket: "Rocket",
+  camera: "Film camera",
+  trophy: "Trophy",
+  shiba: "Shiba Inu",
 };
 
 export const CARVED_PRESETS: LibraryPreset[] = [
@@ -113,6 +120,12 @@ export const CARVED_PRESETS: LibraryPreset[] = [
   { id: "carved-book", title: "One More Page", seed: "ONE MORE PAGE", subtitle: "", variety: "carved", mascot: "book", shape: "rect", finish: "ink", defaultInk: "indigo" },
   { id: "carved-moon", title: "Rest Easy", seed: "REST EASY", subtitle: "", variety: "carved", mascot: "moon", shape: "hex", finish: "ink", defaultInk: "indigo" },
   { id: "carved-snail", title: "Slow & Steady", seed: "SLOW & STEADY", subtitle: "", variety: "carved", mascot: "spark", shape: "round", finish: "ink", defaultInk: "black" },
+  { id: "carved-bear", title: "Bear Hug", seed: "BEAR HUG", subtitle: "", variety: "carved", mascot: "bear", shape: "clover", finish: "ink", defaultInk: "gold", isNew: true },
+  { id: "carved-ghost", title: "Boo Crew", seed: "BOO!", subtitle: "", variety: "carved", mascot: "ghost", shape: "arch", finish: "ink", defaultInk: "black", isNew: true },
+  { id: "carved-rocket", title: "Ship It!", seed: "SHIP IT!", subtitle: "", variety: "carved", mascot: "rocket", shape: "hex", finish: "ink", defaultInk: "red", isNew: true },
+  { id: "carved-camera", title: "Say Cheese", seed: "CLICK!", subtitle: "", variety: "carved", mascot: "camera", shape: "rect", finish: "ink", defaultInk: "indigo", isNew: true },
+  { id: "carved-trophy", title: "First Place", seed: "WINNER", subtitle: "", variety: "carved", mascot: "trophy", shape: "shield", finish: "ink", defaultInk: "gold", isNew: true },
+  { id: "carved-shiba", title: "Good Boy", seed: "MUCH WOW", subtitle: "", variety: "carved", mascot: "shiba", shape: "round", finish: "ink", defaultInk: "jade", isNew: true },
   ...EXTRA_CARVED_PRESETS,
 ];
 
@@ -293,6 +306,78 @@ export const LIBRARY_PRESETS: LibraryPreset[] = [
     finish: "enamel",
     defaultInk: "red",
   },
+  {
+    id: "ship-it-pin",
+    title: "Ship It Pin",
+    subtitle: "LAUNCHED",
+    seed: "SHIP IT!",
+    variety: "enamel-pin",
+    mascot: "rocket",
+    shape: "hex",
+    finish: "enamel",
+    defaultInk: "red",
+    isNew: true,
+  },
+  {
+    id: "champion-pin",
+    title: "Champion Pin",
+    subtitle: "1ST PLACE",
+    seed: "CHAMPION",
+    variety: "enamel-pin",
+    mascot: "trophy",
+    shape: "shield",
+    finish: "enamel",
+    defaultInk: "gold",
+    isNew: true,
+  },
+  {
+    id: "boo-postage",
+    title: "Spooky Mail",
+    subtitle: "BOO POST",
+    seed: "BOO MAIL",
+    variety: "postage",
+    mascot: "ghost",
+    shape: "rect",
+    finish: "ink",
+    defaultInk: "black",
+    isNew: true,
+  },
+  {
+    id: "shiba-postal",
+    title: "Shiba Express",
+    subtitle: "GOOD BOY",
+    seed: "SHIBA POST",
+    variety: "postal",
+    mascot: "shiba",
+    shape: "round",
+    finish: "ink",
+    defaultInk: "gold",
+    isNew: true,
+  },
+  {
+    id: "snapshot-seal",
+    title: "Photo Club",
+    subtitle: "35MM FILM",
+    seed: "SNAPSHOT",
+    variety: "ring-badge",
+    mascot: "camera",
+    shape: "round",
+    finish: "ink",
+    defaultInk: "indigo",
+    isNew: true,
+  },
+  {
+    id: "bear-enamel",
+    title: "Cozy Bear Pin",
+    subtitle: "WOODLAND",
+    seed: "COZY BEAR",
+    variety: "enamel-pin",
+    mascot: "bear",
+    shape: "clover",
+    finish: "enamel",
+    defaultInk: "jade",
+    isNew: true,
+  },
 ];
 
 const PRESETS = [...CARVED_PRESETS, ...LIBRARY_PRESETS];
@@ -459,6 +544,11 @@ export function LibraryModal({ open, onOpenChange, onSelectPreset }: LibraryModa
                   const saved = bookmarks.includes(preset.id);
                   return (
                     <div className={styles.tile} key={preset.id}>
+                      {preset.isNew && (
+                        <span className={styles.newTag} aria-label="New">
+                          New
+                        </span>
+                      )}
                       <button type="button" className={styles.item} data-library-item onClick={() => openPreset(preset)}>
                         <span className={styles.preview} aria-hidden="true">
                           <Stamp seed={preset.seed} variety={preset.variety} mascot={preset.mascot} shape={preset.shape} finish={preset.finish} subtitle={preset.subtitle} ink={preset.defaultInk} size={56} wear={preset.variety === "carved" ? 1 : 0} tilt={0} />

@@ -224,6 +224,21 @@
   overflow-wrap: anywhere;
 }
 
+.newTag {
+  position: absolute;
+  inset: .4rem auto auto .4rem;
+  z-index: 1;
+  padding: .1rem .38rem;
+  border-radius: 9999px;
+  background: var(--stamp);
+  color: #ffffff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
 .bookmark {
   position: absolute;
   inset: .34rem .34rem auto auto;
@@ -326,5 +341,20 @@
 }
 
 @media (hover: none) {
-  .bookmark { opacity: 1; }
+  .newTag {
+  position: absolute;
+  inset: .4rem auto auto .4rem;
+  z-index: 1;
+  padding: .1rem .38rem;
+  border-radius: 9999px;
+  background: var(--stamp);
+  color: #ffffff;
+  font-size: .62rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+.bookmark { opacity: 1; }
 }

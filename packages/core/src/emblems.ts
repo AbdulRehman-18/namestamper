@@ -53,6 +53,45 @@ const artwork: Record<MascotId, MascotArtwork> = {
     <path d="M0-21C2-7 7-2 21 0 7 2 2 7 0 21-2 7-7 2-21 0-7-2-2-7 0-21Z" ${accentPaint}/>
     <path d="M0-7 3 0 0 7-3 0Z" fill="${fill}"/>
     <path d="m-16-17 4 4m25 25 4 4m-1-33-4 4m-25 25-4 4" fill="none"/>`,
+  bear: (stroke, fill, accentPaint) => `
+    <circle cx="-11" cy="-11" r="5.5" fill="${fill}"/>
+    <circle cx="11" cy="-11" r="5.5" fill="${fill}"/>
+    <circle cx="-11" cy="-11" r="2.5" ${accentPaint} stroke="none"/>
+    <circle cx="11" cy="-11" r="2.5" ${accentPaint} stroke="none"/>
+    <ellipse cx="0" cy="2" rx="15" ry="13.5" fill="${fill}"/>
+    <ellipse cx="0" cy="6" rx="6.5" ry="4.5" ${accentPaint}/>
+    <path d="M-5.5-2v1.5M5.5-2v1.5" stroke-width="2.6"/>
+    <ellipse cx="0" cy="3.5" rx="2.2" ry="1.5" fill="${stroke}" stroke="none"/>
+    <path d="M-2.5 7q2.5 2.5 5 0" fill="none"/>`,
+  ghost: (_stroke, fill, accentPaint) => `
+    <path d="M-13 15V-2a13 13 0 0 1 26 0v17l-5-4-5 4-6-4-5 4-5-4Z" fill="${fill}"/>
+    <circle cx="-7" cy="2.5" r="2" ${accentPaint} stroke="none"/>
+    <circle cx="7" cy="2.5" r="2" ${accentPaint} stroke="none"/>
+    <path d="M-4.5-2.5v1.5M4.5-2.5v1.5" stroke-width="2.6"/>
+    <ellipse cx="0" cy="2.5" rx="2" ry="2.4" fill="none"/>`,
+  rocket: (_stroke, fill, accentPaint) => `
+    <path d="M-7 7l-6 6 6-1Z" ${accentPaint}/>
+    <path d="M7 7l6 6-6-1Z" ${accentPaint}/>
+    <path d="M0-17c7 6 9 16 7 27H-7c-2-11 0-21 7-27Z" fill="${fill}"/>
+    <circle cx="0" cy="-3" r="4.2" ${accentPaint}/>
+    <path d="M-3.5 11q3.5 8 7 0" ${accentPaint}/>`,
+  camera: (stroke, fill, accentPaint) => `
+    <path d="M-7-10l3-4h8l3 4Z" ${accentPaint}/>
+    <rect x="-15" y="-10" width="30" height="22" rx="4" fill="${fill}"/>
+    <circle cx="0" cy="1" r="6.8" ${accentPaint}/>
+    <circle cx="0" cy="1" r="3" fill="${fill}"/>
+    <circle cx="9.5" cy="-5" r="1.5" fill="${stroke}" stroke="none"/>`,
+  trophy: (_stroke, fill, accentPaint) => `
+    <path d="M-10-11c-7 0-6 13 1 13m19-13c7 0 6 13-1 13" fill="none"/>
+    <path d="M-10-13h20l-3 16c-1 5-13 5-14 0Z" ${accentPaint}/>
+    <path d="M0 6v7m-7 1h14" fill="none" stroke-width="2.4"/>
+    <path d="M0-8l1.6 3.5L5.2-4 2.6-1.5 3.2 2 0 .2-3.2 2l.6-3.5L-5.2-4l3.6-.5Z" fill="${fill}" stroke="none"/>`,
+  shiba: (stroke, fill, accentPaint) => `
+    <path d="M-15 4c-2-10 2-18 5-21l6 7q4-1 8 0l6-7c3 3 7 11 5 21 0 8-7 12-15 12S-15 12-15 4Z" ${accentPaint}/>
+    <path d="M-12 5c2-6 7-6 12-2 5-4 10-4 12 2-1 7-6 10-12 10s-11-3-12-10Z" fill="${fill}" stroke="none"/>
+    <path d="M-5.5-2v1.5M5.5-2v1.5" stroke-width="2.6"/>
+    <ellipse cx="0" cy="4" rx="2.2" ry="1.5" fill="${stroke}" stroke="none"/>
+    <path d="M-3 8q3 2.5 6 0" fill="none"/>`,
 };
 
 export const MASCOTS: readonly MascotDef[] = (Object.keys(artwork) as MascotId[]).map((id) => ({
