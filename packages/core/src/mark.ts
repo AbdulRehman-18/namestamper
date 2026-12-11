@@ -133,8 +133,8 @@ function resolveColors(ink: MarkInk | undefined, state: MarkState): ResolvedColo
 function buildWearFilter(filterId: string, wear: MarkWear, prngSeed: number): string {
   if (wear === 0) return "";
 
-  const distortion = [0, 0.7, 1.2, 1.8][wear];
-  const grainCutoff = [0, 8.5, 8, 7.5][wear];
+  const distortion = [0, 0.45, 0.85, 1.3][wear];
+  const grainCutoff = [0, 9.8, 9.2, 8.6][wear];
   const seed = (prngSeed % 9973) + 1;
 
   return `<filter id="${filterId}" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">

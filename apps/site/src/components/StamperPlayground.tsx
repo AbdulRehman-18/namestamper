@@ -464,16 +464,22 @@ export function StamperPlayground() {
             type="text"
             value={name}
             onChange={(e) => setName(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                setInspectorOpen(true);
+              }
+            }}
             aria-label="Stamp seed text"
-            placeholder="Type any name or label..."
+            placeholder="Type your name to stamp..."
             className="chrome-card flex-1 rounded-full px-4 py-2 text-xs font-medium text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus-visible:outline-2 focus-visible:outline-[var(--stamp)]"
           />
           <button
             type="button"
             onClick={() => setInspectorOpen(true)}
-            className="chrome-light px-4 py-2 text-xs font-semibold text-[var(--ink)]"
+            className="chrome-dark px-4 py-2 text-xs font-semibold"
           >
-            Studio
+            Create →
           </button>
         </div>
 

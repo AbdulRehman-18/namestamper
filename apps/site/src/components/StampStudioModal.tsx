@@ -448,6 +448,25 @@ export function StampStudioModal({
 
           {/* Controls */}
           <div className="mt-4 space-y-3 text-xs">
+            {/* Stamp Text Row */}
+            <div className="grid grid-cols-[68px_1fr] items-center gap-3">
+              <label
+                htmlFor="studio-stamp-text"
+                className="font-medium text-[var(--ink-soft)]"
+              >
+                Text
+              </label>
+              <input
+                id="studio-stamp-text"
+                type="text"
+                value={name}
+                disabled={!!image}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Type text inside stamp..."
+                className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-1.5 text-xs font-medium text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus-visible:border-[var(--ink)] focus-visible:outline-none disabled:opacity-50"
+              />
+            </div>
+
             {/* Size Row */}
             <div className="grid grid-cols-[68px_1fr_44px] items-center gap-3">
               <span className="font-medium text-[var(--ink-soft)]">Size</span>
@@ -488,7 +507,10 @@ export function StampStudioModal({
                   <button
                     key={swatch}
                     type="button"
-                    onClick={() => setInk(swatch)}
+                    onClick={() => {
+                      setInk(swatch);
+                      if (state === "locked") setState("earned");
+                    }}
                     aria-label={`Color ${swatch}`}
                     className={`h-5 w-5 rounded-full transition-transform ${
                       ink === swatch
@@ -501,66 +523,117 @@ export function StampStudioModal({
               </div>
               <button
                 type="button"
-                onClick={() => setFinish(finish === "ink" ? "enamel" : "ink")}
+                onClick={() => {
+                  const next = finish === "ink" ? "enamel" : "ink";
+                  setFinish(next);
+                  if (next === "ink" && state === "locked") setState("earned");
+                }}
                 className="rounded-full border border-[var(--line)] bg-[var(--paper-2)] px-2.5 py-0.5 text-[11px] font-medium capitalize text-[var(--ink)]"
               >
                 {finish}
               </button>
             </div>
 
-            {/* Variety / Mascot / Shape */}
-            <div className="grid grid-cols-3 gap-2 pt-1">
-              <select
-                value={image ? "custom-image" : variety}
-                disabled={!!image}
-                onChange={(event) => {
-                  const next = event.target.value as MarkVarietyInput;
-                  setVariety(next);
-                  if (next === "die-cut") setFinish("enamel");
-                  if (next === "carved") setFinish("ink");
-                }}
-                aria-label="Stamp variety"
-                className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
-              >
-                {image && <option value="custom-image">Custom image</option>}
-                <option value="auto">Variety: auto</option>
-                {MARK_VARIETIES.map((v) => (
-                  <option key={v} value={v}>
-                    {v === "carved" ? "Illustrated rubber" : v === "die-cut" ? "Die-cut" : v}
-                  </option>
-                ))}
-              </select>
+            {/* Visual Variety / Mascot / Shape Pickers */}
+            {!image && (
+              <div className="space-y-2.5 pt-1">
+                {/* Style / Variety Pills */}
+                <div className="grid grid-cols-[68px_1fr] items-start gap-3">
+                  <span className="pt-1 font-medium text-[var(--ink-soft)]">Style</span>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {(
+                      [
+                        { id: "carved", label: "Carved" },
+                        { id: "ring-badge", label: "Ring" },
+                        { id: "enamel-pin", label: "Enamel" },
+                        { id: "postal", label: "Postal" },
+                        { id: "postage", label: "Postage" },
+                        { id: "hanko-maze", label: "Hanko" },
+                        { id: "die-cut", label: "Die-cut" },
+                      ] as const
+                    ).map((v) => (
+                      <button
+                        key={v.id}
+                        type="button"
+                        onClick={() => {
+                          setVariety(v.id);
+                          if (v.id === "die-cut" || v.id === "enamel-pin") setFinish("enamel");
+                          else if (v.id === "carved") {
+                            setFinish("ink");
+                            if (state === "locked") setState("earned");
+                          }
+                        }}
+                        className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                          variety === v.id
+                            ? "bg-[var(--ink)] text-[var(--paper)]"
+                            : "bg-[var(--paper-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        {v.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
 
-              <select
-                value={mascot}
-                disabled={!!image}
-                onChange={(e) => setMascot(e.target.value as MascotInput)}
-                aria-label="Stamp mascot"
-                className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
-              >
-                <option value="auto">Mascot: auto</option>
-                {MASCOT_IDS.map((m) => (
-                  <option key={m} value={m}>
-                    {variety === "carved" ? CARVED_MASCOT_NAMES[m] : m}
-                  </option>
-                ))}
-              </select>
+                {/* Visual Mascot Grid (no horizontal scrollbar) */}
+                {variety !== "hanko-maze" && (
+                  <div className="grid grid-cols-[68px_1fr] items-start gap-3">
+                    <span className="pt-1.5 font-medium text-[var(--ink-soft)]">Mascot</span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {MASCOT_IDS.map((m) => (
+                        <button
+                          key={m}
+                          type="button"
+                          onClick={() => setMascot(m)}
+                          title={variety === "carved" ? CARVED_MASCOT_NAMES[m] : m}
+                          aria-label={`Mascot ${m}`}
+                          className={`rounded-xl p-0.5 transition-all ${
+                            mascot === m
+                              ? "bg-[var(--paper-2)] ring-2 ring-[var(--ink)]"
+                              : "opacity-75 hover:opacity-100"
+                          }`}
+                        >
+                          <Stamp
+                            seed={m.toUpperCase()}
+                            variety="carved"
+                            mascot={m}
+                            shape="round"
+                            finish="ink"
+                            ink={ink}
+                            size={28}
+                            wear={0}
+                            tilt={0}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
-              <select
-                value={shape}
-                disabled={!!image || variety === "die-cut"}
-                onChange={(e) => setShape(e.target.value as MarkShapeInput)}
-                aria-label="Stamp shape"
-                className="rounded-lg border border-[var(--line)] bg-[var(--paper-2)] px-2 py-1.5 text-[11px] text-[var(--ink)]"
-              >
-                <option value="auto">Shape: auto</option>
-                {MARK_SHAPES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-            </div>
+                {/* Shape Pills */}
+                {variety !== "die-cut" && variety !== "postal" && variety !== "postage" && variety !== "hanko-maze" && (
+                  <div className="grid grid-cols-[68px_1fr] items-start gap-3">
+                    <span className="pt-0.5 font-medium text-[var(--ink-soft)]">Shape</span>
+                    <div className="flex flex-wrap items-center gap-1">
+                      {MARK_SHAPES.map((s) => (
+                        <button
+                          key={s}
+                          type="button"
+                          onClick={() => setShape(s)}
+                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize transition-colors ${
+                            shape === s
+                              ? "bg-[var(--ink)] text-[var(--paper)]"
+                              : "bg-[var(--paper-2)] text-[var(--ink-soft)] hover:text-[var(--ink)]"
+                          }`}
+                        >
+                          {s}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
 
             {/* Subtitle & Wear / State */}
             <div className="grid grid-cols-[1fr_auto] items-center gap-2">
